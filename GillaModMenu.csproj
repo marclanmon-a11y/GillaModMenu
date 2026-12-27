@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>GillaModMenu</AssemblyName>
+    <RootNamespace>GillaModMenu</RootNamespace>
+    <Version>1.0.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Download only the MelonLoader DLL. Its unrelated IL2CPP generator
+         dependencies are not needed to compile this mod. -->
+    <PackageDownload Include="LavaGang.MelonLoader" Version="[0.7.3]" />
+    <Reference Include="MelonLoader">
+      <HintPath>$(NuGetPackageRoot)lavagang.melonloader/0.7.3/lib/net6.0/MelonLoader.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Unity engine reference assemblies. The game supplies the real ones at runtime. -->
+    <PackageReference Include="UnityEngine.Modules" Version="2021.3.33">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- Optional: set ModsDir to copy the DLL after a Release build.
+       Example: dotnet build -c Release -p:ModsDir="C:\Games\Gilla\Mods" -->
+  <Target Name="CopyModToGame" AfterTargets="Build" Condition="'$(ModsDir)' != '' And Exists('$(ModsDir)')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsDir)" />
+  </Target>
+
+</Project>
